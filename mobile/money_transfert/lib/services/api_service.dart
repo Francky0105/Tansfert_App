@@ -11,7 +11,7 @@ class ApiException implements Exception {
 
 class ApiService {
   // 10.0.2.2 = adresse spéciale pour joindre le localhost du PC depuis l'émulateur Android
-  static const String baseUrl = "http://10.0.2.2:8081/api";
+  static String baseUrl = "http://10.0.2.2:8081/api";
 
   static Future<Map<String, dynamic>> register({
     required String name,

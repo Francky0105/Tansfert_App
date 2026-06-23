@@ -4,6 +4,8 @@ import 'providers/auth_provider.dart';
 import 'providers/wallet_provider.dart';
 import 'screens/login_screen.dart';
 import 'screens/home_screen.dart';
+import 'services/api_service.dart';
+import 'services/config_service.dart';
 
 void main() {
   runApp(const MyApp());
@@ -45,10 +47,11 @@ class _AuthGateState extends State<AuthGate> {
     _init();
   }
 
-  Future<void> _init() async {
-    await context.read<AuthProvider>().tryAutoLogin();
-    setState(() => _checking = false);
-  }
+ Future<void> _init() async {
+  ApiService.baseUrl = await ConfigService.getBaseUrl();
+  await context.read<AuthProvider>().tryAutoLogin();
+  setState(() => _checking = false);
+}
 
   @override
   Widget build(BuildContext context) {
